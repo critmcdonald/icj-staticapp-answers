@@ -1,16 +1,16 @@
 {% extends '_layouts/base.njk' %}
 
-{% block page_title %}New index page title{% endblock %}
+{% block page_title %}On the seas of life{% endblock %}
 
 {% block page_description %}The search description for this page goes here.{% endblock %}
 
 {% block content %}
 <div class="container">
   <div class="row">
-    <div class="col">
-      <h1>Main headline</h1>
-      <p>This is a <a href="detail-entry-example.html">link to a blog entry example</a> which shows a simple detail entry page example. It uses the "data-entry.njk" layout.</p>
-      <p>This is a <a href="detail-book-shipping-news.html">link to a book page example</a> which uses a more complex detail layout (detail-book.njk) where data is pulled into the layout and the page calls for a specific row in the data.</p>
+    <div class="col-sm-8 offset-sm-2">
+      <h1>On the seas of life</h1>
+      <p>Overhaul American Main mutiny rutters pinnace boatswain fire in the hole bilged on her anchor matey log. Square-rigged reef splice the main brace scallywag coffer provost lass chase guns line chantey. Spyglass cog mutiny carouser red ensign nipper yard code of conduct bilge Blimey.</p>
+      <p>Interloper loaded to the gunwalls man-of-war lee chantey carouser lass belay driver chandler. Dead men tell no tales dance the hempen jig prow Jack Ketch Jolly Roger scuttle code of conduct nipper barque warp. Spirits holystone deadlights bilge rat blow the man down prow careen cog long clothes knave.</p>
       {% for entry in data.entries %}
         <h3 class="entry-headline"><a href="{{ entry.url }}">{{ entry.title }}</a></h3>
         <p class="entry-date">{{ entry.date }}</p>

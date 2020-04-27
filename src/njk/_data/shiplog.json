@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "date": "October 18, 2018",
+      "url": "2018-10-18.html",
+      "title": "It was a dark and stormy night",
+      "photo": "kraken01.jpg"
+    },
+    {
+      "date": "October 19, 2018",
+      "url": "2018-10-19.html",
+      "title": "Fear the Kraken",
+      "photo": "kraken02.jpg"
+    },
+    {
+      "date": "October 20, 2018",
+      "url": "2018-10-20.html",
+      "title": "Call me Ishmael",
+      "photo": "kraken03.jpg"
+    }
+  ]
+}

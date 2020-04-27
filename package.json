@@ -14,6 +14,8 @@
   "author": "Christian McDonald <christian.mcdonald@utexas.edu>",
   "license": "ISC",
   "devDependencies": {
+    "@newswire/doc-to-archieml": "^1.0.0",
+    "@newswire/sheet-to-data": "^1.0.0",
     "acorn": "^7.1.1",
     "babel-core": "^6.26.3",
     "babel-preset-es2015": "^6.24.1",
@@ -23,6 +25,7 @@
     "del": "^3.0.0",
     "eslint": "^5.16.0",
     "fancy-log": "^1.3.3",
+    "googleapis": "^49.0.0",
     "gulp": "^4.0.2",
     "gulp-autoprefixer": "^6.1.0",
     "gulp-babel": "^6.1.2",

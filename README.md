@@ -1,4 +1,10 @@
-# ICJ Project Rig
+# Static App Answers
+
+This is the example project that is built during the [Static apps](https://github.com/utdata/icj-class#static-apps) lesson in Intro to Coding for Journalists.
+
+It was last updated in March 2022 to include Bootstrap 5.
+
+## ICJ Project Rig
 
 This project rig was developed for the [Intro to Coding for Journalists](https://github.com/utdata/icj-class) class taught at different times by two different professors in the School of Journalism and Media, Moody College of Communication, University of Texas at Austin:
 

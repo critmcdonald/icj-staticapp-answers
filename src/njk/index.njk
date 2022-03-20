@@ -1,21 +1,19 @@
-{% extends '_layouts/base.njk' %}
+{% extends '_templates/base.njk' %}
 
-{% block page_title %}On the seas of life{% endblock %}
-
-{% block page_description %}The search description for this page goes here.{% endblock %}
+{% block page_title %}Capt. McGillicutty's Ship's Log{% endblock %}
 
 {% block content %}
 <div class="container">
   <div class="row">
-    <div class="col-sm-8 offset-sm-2">
-      <h1>On the seas of life</h1>
-      <p>Overhaul American Main mutiny rutters pinnace boatswain fire in the hole bilged on her anchor matey log. Square-rigged reef splice the main brace scallywag coffer provost lass chase guns line chantey. Spyglass cog mutiny carouser red ensign nipper yard code of conduct bilge Blimey.</p>
-      <p>Interloper loaded to the gunwalls man-of-war lee chantey carouser lass belay driver chandler. Dead men tell no tales dance the hempen jig prow Jack Ketch Jolly Roger scuttle code of conduct nipper barque warp. Spirits holystone deadlights bilge rat blow the man down prow careen cog long clothes knave.</p>
-      {% for entry in data.entries %}
-        <h3 class="entry-headline"><a href="{{ entry.url }}">{{ entry.title }}</a></h3>
-        <p class="entry-date">{{ entry.date }}</p>
-        <hr>
-      {% endfor %}
+    <div class="col-md-8 offset-md-2">
+      <h1>A pirate's life is for me</h1>
+      <p>Hempen halter mizzenmast deadlights gaff pillage starboard jack lee Blimey draught. Man-of-war piracy black jack sutler Yellow Jack keel provost overhaul execution dock rigging. Log quarterdeck dead men tell no tales red ensign gibbet grog blossom bilge Nelsons folly code of conduct gunwalls.</p>
+    <hr>
+    {% for item in blog.blogs %}
+      <h3><a href="blog/{{ item.slug }}.html">{{ item.headline }}</a></h3>
+      <p>{{ item.date }}</p>
+      <hr>
+    {% endfor %}
     </div>
   </div>
 </div>

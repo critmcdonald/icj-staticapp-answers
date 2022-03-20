@@ -9,17 +9,32 @@
       "fileId": "1gDwO-32cgpBDn_0niV0iu6TqQTaRDr4nmSqnT53magY",
       "type": "sheet",
       "name": "bookstores"
-    }
-  ],
-  "publish_date": "Feb. 6, 2017",
-  "authors": [
-    {
-      "name": "Person One",
-      "link": "https://twitter.com/XXXXXXXXXXXXX"
     },
     {
-      "name": "Person Two",
-      "link": "https://twitter.com/XXXXXXXXXXXXX"
+      "fileId": "1G-aJA1H5C-B05Hlpx2RiojYcsNNXQ5ntvUEArRZ5O6w",
+      "type": "sheet",
+      "name": "pirates"
+    },
+    {
+      "fileId": "18XALhwT3zGnY6XHy1z1Z_7zfakvRSp-wlnlrTgFO3QQ",
+      "type": "doc",
+      "name": "blog"
+    }
+  ],
+  "to_bake": [
+    {
+      "template": "bake-book",
+      "data": "library",
+      "array": "books",
+      "slug": "slug",
+      "path": "books"
+    },
+    {
+      "template": "bake-blog",
+      "data": "blog",
+      "array": "blogs",
+      "slug": "slug",
+      "path": "blog"
     }
   ]
 }

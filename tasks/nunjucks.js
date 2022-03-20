@@ -17,7 +17,7 @@ module.exports = (resolve, reject) => {
       }
     }
 
-    let data_dir = "src/njk/_data/";
+    let data_dir = "src/data/";
 
     // loop over the directory of files
     fs.readdir(data_dir, function (err, files) {
@@ -53,8 +53,13 @@ module.exports = (resolve, reject) => {
   };
 
   gulp
-    .src(["src/njk/*.html", "src/njk/*.njk"])
-    // .pipe(data(getDataForFile))
+    .src([
+      "src/njk/*.html",
+      "src/njk/*.njk",
+      "src/njk/**/*.njk",
+      "!src/njk/_*/",
+      "!src/njk/_*/**/*"
+    ])
     .pipe(
       nunjucksRender({
         path: "src/njk",

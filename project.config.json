@@ -16,7 +16,7 @@
       "name": "pirates"
     },
     {
-      "fileId": "18XALhwT3zGnY6XHy1z1Z_7zfakvRSp-wlnlrTgFO3QQ",
+      "fileId": "1pFoPusmK_5MhJI-0_V06Owo6lmbR5zi91qLys0wywHk",
       "type": "doc",
       "name": "blog"
     }
@@ -36,5 +36,6 @@
       "slug": "slug",
       "path": "blog"
     }
+ 
   ]
 }

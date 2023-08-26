@@ -39,6 +39,26 @@
           "value": "Crow's nest pillage Buccaneer jib yo-ho-ho sutler skysail red ensign ye grog. Case shot lookout wherry bilge rat run a rig dead men tell no tales port lugsail Jack Tar piracy. No prey, no pay heave to come about hempen halter handsomely to go on account brigantine lugger gangway case shot."
         }
       ]
+    },
+    {
+      "slug": "2019-10-20",
+      "headline": "Headline goes here",
+      "date": "Oct. 20, 2019",
+      "image": "kraken03.jpg",
+      "post": [
+        {
+          "type": "text",
+          "value": "American Main hands barkadeer marooned sloop bowsprit main sheet pirate capstan cutlass. Rigging poop deck scuttle Jolly Roger gabion plunder lugger ahoy booty Privateer. Brethren of the Coast Spanish Main execution dock lugger pink hang the jib galleon Jolly Roger flogging Privateer."
+        },
+        {
+          "type": "text",
+          "value": "Tack rigging draft coffer scuttle lateen sail Gold Road careen gangway handsomely. Blow the man down Jack Ketch league scourge of the seven seas fore belaying pin sloop marooned pirate Cat o'nine tails. Parrel Sail ho dead men tell no tales lookout schooner draught bucko come about topgallant grog."
+        },
+        {
+          "type": "text",
+          "value": "Parley furl haul wind prow measured fer yer chains man-of-war Shiver me timbers dance the hempen jig nipper boom. Fire ship gunwalls Cat o'nine tails reef sails bilged on her anchor dead men tell no tales handsomely cable Pirate Round gangway. Parrel spike jib bilge American Main Arr Davy Jones' Locker Sea Legs Brethren of the Coast pressgang."
+        }
+      ]
     }
   ]
 }

@@ -1,10 +1,4 @@
-# Static App Answers
-
-This is the example project that is built during the [Static apps](https://github.com/utdata/icj-class#static-apps) lesson in Intro to Coding for Journalists.
-
-It was last updated in March 2022 to include Bootstrap 5.
-
-## ICJ Project Rig
+# ICJ Project Rig
 
 This project rig was developed for the [Intro to Coding for Journalists](https://github.com/utdata/icj-class) class taught at different times by two different professors in the School of Journalism and Media, Moody College of Communication, University of Texas at Austin:
 
@@ -15,15 +9,15 @@ The development concepts used are similar to rigs used by news graphics teams in
 
 ## Features
 
-This Node-based rig uses a Gulp workflow configured for Github Pages publishing. Features include:
+This Node-based rig uses a Gulp workflow configured for GitHub Pages publishing. Features include:
 
-- [Bootstrap 5.1.3](https://getbootstrap.com/) and [Sass](https://sass-lang.com/).
+- [Bootstrap](https://getbootstrap.com/) and [Sass](https://sass-lang.com/).
 - [Nunjucks Templating](https://mozilla.github.io/nunjucks/templating.html) with [`journalize`](https://www.npmjs.com/package/journalize) filters.
 - Ability to configure Google Sheets and Docs (with [ArchieML](http://archieml.org/)) to manage data and content.
 
 ## Getting started
 
-All the necessary installations are handled in [icj-setting-up](https://github.com/utdata/icj-setting-up).
+All the necessary installations are handled in the [ICJ Setting Up](https://utdata.github.io/icj-setting-up/) site.
 
 To start a new project:
 
@@ -31,9 +25,9 @@ To start a new project:
 - Open Visual Studio Code into that folder and open the integrated Terminal.
 - Run `degit utdata/icj-project-rig`.
 - Initialize your repo with `git init`, add and commit the files.
-- Create your Github repo and connect them. Your Github repo and local repo should have the same name. The instructions for pushing an existing local repo to your Github repo will appear after you create the repo on Github, but here are the instructions again:
+- Create your GitHub repo and connect them. Your GitHub repo and local repo should have the same name. The instructions for pushing an existing local repo to your GitHub repo will appear after you create the repo on GitHub, but here are the instructions again:
   - Run `git remote add origin https://github.com/<github-username>/<github-repo-name>` in your local repo
-  - `git branch -M main`
+  - `git branch -M main` (if your default branch is not already named main)
   - `git push -u origin main`
 
 Make sure you run `degit` to get all your files _before_ you initialize your repo.
@@ -44,18 +38,17 @@ Most of the files you edit for this project are in the `src` directory. The Gulp
 
 ```pre
 ├── src
-|  ├── data (For data)
+|  ├── _data (For data)
+|  |── _includes (For code snippets)
+|  ├── _macros (For reusable code)
+|  ├── _templates (For templates)
 |  ├── img (For image files)
 |  ├── js (For custom JavaScript)
-|  ├── njk
-|  |  ├── _includes (For code snippets)
-|  |  ├── _macros (For reusable code)
-|  |  ├── _templates (For templates)
-|  |  └── index.njk (Becomes an HTML page)
-|  └── scss (For Sass/CSS files)
+|  ├── scss (For Sass/CSS files)
+|  └── index.njk (Becomes an HTML page)
 ```
 
-Each `.njk` file inside `src/njk` or a nested folder is compiled as an HTML file in `docs/`. Folders inside `src/njk` that start with `_` support those pages through Nunjucks templates and do NOT become HTML files.
+Each `.njk` (or `.html`) file inside `src/` or a nested folder is compiled as an HTML file in `docs/`. Folders inside `src` that start with `_` support the system and files inside do NOT become published files.
 
 ## Sass/scss
 
@@ -80,24 +73,24 @@ With these tools, you can build a site framework once as a template, and then _e
 
 This project organizes Nunjucks helper files into folders that start with `_` so their contents won't be complied into full pages on your site. There are examples of **templates**, **includes** and **macros**.
 
-- The file `src/njk/_templates/base.njk` is an example base template for a website. The idea is to build the framework of the site only once, even though you might have many pages.
-- Files in `src/njk/_includes/` are snippets of code used by other templates using the _include_ tag. You can see how the  `nav.njk` and `footer.njk` includes are pulled into the `base.njk` template.
+- The file `src/_templates/base.njk` is an example base template for a website. The idea is to build the framework of the site only once, even though you might have many pages.
+- Files in `src/_includes/` are snippets of code used by other templates using the _include_ tag. You can see how the  `nav.njk` and `footer.njk` includes are pulled into the `base.njk` template.
 
-Some of the other files in those folders are discussed as advanced features later.
+Some other files in those folders are discussed as advanced features later.
 
 ### Pages
 
-All **pages** are kept in the `src/njk/` folder. Each `.njk` file (including those in a nested folder that don't start with "_") will be processed and become an `.html` file in `docs/`, and therefore a webpage on your website.
+All **pages** are kept in the `src/` folder. Each `.njk` file (including those in a nested folder that don't start with `_`) will be processed and become an `.html` file in `docs/`, and therefore a webpage on your website.
 
-This project includes the example `src/njk/index.njk`, which is the homepage of the website. It _extends_ `src/njk/_templates/base.njk`. Using the _block_ and _extend_ features allows you to worry about only main content of the page, as it inherits the nav and other framework from the base template. This example includes some loops to build content from the example library and bookstores data, described in detail below.
+This project includes the example `src/index.njk`, which is the homepage of the website. It _extends_ `src/_templates/base.njk`. Using the _block_ and _extend_ features allows you to worry about only main content of the page, as it inherits the nav and other framework from the base template. This example includes some loops to build content from the example library and bookstores data, described in detail below.
 
-To create a new webpage, just add a new file in `src/njk/` with the `.njk` extension. You'll want to _extend_ the `_templates/base.njk` template and put your content inside the `{% block content %}{% endblock %}` block.
+To create a new webpage, just add a new file in `src/` with the `.njk` extension. You'll want to _extend_ the `_templates/base.njk` template and put your content inside the `{% block content %}{% endblock %}` block.
 
 ### Deployment
 
-This project is designed to bundle the finished website into the `docs` folder, which can then be published anywhere you have a server. We use and commit our `docs` distribution folder to Github to take advantage of [Github Pages](https://help.github.com/categories/github-pages-basics/) for free hosting of the site.
+This project is designed to bundle the finished website into the `docs` folder, which can then be published anywhere you have a server. We use and commit our `docs` distribution folder to GitHub to take advantage of [GitHub Pages](https://help.github.com/categories/github-pages-basics/) for free hosting of the site.
 
-Review [Github Pages](https://help.github.com/articles/configuring-a-publishing-source-for-github-pages/#publishing-your-github-pages-site-from-a-docs-folder-on-your-master-branch) for specific directions on deployment using the `master/docs/` folder.
+Review [GitHub Pages](https://help.github.com/articles/configuring-a-publishing-source-for-github-pages/#publishing-your-github-pages-site-from-a-docs-folder-on-your-master-branch) for specific directions on deployment using the `main/docs/` folder.
 
 ## Advanced Nunjucks features
 
@@ -105,7 +98,7 @@ Review [Github Pages](https://help.github.com/articles/configuring-a-publishing-
 
 Nunjucks has special [tags to apply logic](https://mozilla.github.io/nunjucks/templating.html#tags), like looping through data.
 
-Data used in the project must be saved as a JSON file in the `src/data/` folder. There are some examples in the project, including `library.json`. While not the full file, this is an example of JSON array of key-value pairs:
+Data used in the project must be saved as a JSON file in the `src/_data/` folder. There are some examples in the project, including `library.json`. While not the full file, this is an example of JSON array of key-value pairs:
 
 ```json
 {
@@ -126,8 +119,8 @@ Data used in the project must be saved as a JSON file in the `src/data/` folder.
 
 There is an example using a loop to access data in these files in `index.njk`.
 
-- You can add new `*.json` files into `src/data/` and they will be added to the Nunjucks context as `filename.arrayname`. Data is accessed with a Nunjucks variable `{{ arrayname.key }}`.
-- Optionally, with the Google Drive authentication described below, you can store data in Google Sheets or Docs and "fetch" it as JSON arrays that will be downloaded and saved into the `src/data` folder.
+- You can add new `*.json` files into `src/_data/` and they will be added to the Nunjucks context as `filename.arrayname`. Data is accessed with a Nunjucks variable `{{ arrayname.key }}`.
+- Optionally, with the Google Drive authentication described below, you can store data in Google Sheets or Docs and "fetch" it as JSON arrays that will be downloaded and saved into the `src/_data` folder.
 - You can also create global variables in `project.config.json` as key-value pairs or arrays.
 
 > IMPORTANT: If you add/change/delete data in JSON files, you must re-run the `gulp dev` command to make it available to Nunjucks.
@@ -140,12 +133,13 @@ The example used in the project publishes a [webpage for each book](https://utda
 
 The process requires three things:
 
-- A Nunjucks template: The example in the project is: `src/njk/_templates/bake-book.njk`. The template displays the data through Nunjucks variables `{{ keyvalue }}`.
-- Data: A JSON data file saved in the `src/data/` folder.
+- A Nunjucks template: The example in the project is: `src/_templates/bake-book.njk`. The template displays the data through Nunjucks variables `{{ keyvalue }}`.
+- Data: A JSON data file saved in the `src/_data/` folder.
 - Configuration to pair the layout with the data: This is set up in the `project.config.json` file, which has several requirements:
 
 ```json
-"to_bake": [
+{
+  "to_bake": [
     {
       "template": "bake-book",
       "data": "library",
@@ -154,9 +148,10 @@ The process requires three things:
       "path": "books"
     }
   ]
+}
 ```
 
-- **`template`** is the name of the template file stored in `src/njk/_templates` that will be used to build the pages. Note you don't need the extension in name.
+- **`template`** is the name of the template file stored in `src/_templates` that will be used to build the pages. Note you don't need the extension in name.
 - **`data`** is the name of the data file to build from. You don't need `.json` in the name.
 - **`array`** is the name of the array you are using from the JSON file.
 - **`slug`** is a key required from the data that will become the filename of each file created. The field used in the data needs to be in a URL-friendly format with all lowercase letters with dashes instead of spaces.
@@ -188,11 +183,11 @@ A collection of functions useful for making prose reader friendly is already inc
 
 You can add [custom filters](https://mozilla.github.io/nunjucks/api.html#custom-filters) and [global variables](https://mozilla.github.io/nunjucks/api.html#addglobal) in the `manageEnv` function inside `tasks/nunjucks.js`.
 
-In addition to data in the `src/data` folder, you can also configure data variables in the `project.config.json` file.
+In addition to data in the `src/_data` folder, you can also configure data variables in the `project.config.json` file.
 
 ## Using data from Google Drive
 
-To use Google Drive to store and "fetch" data, you have to configure a service account key. See [icj-setting-up](https://github.com/utdata/icj-setting-up) Part 2 to prepare this.
+To use Google Drive to store and "fetch" data, you have to configure a service account key. See [icj-setting-up](https://utdata.github.io/icj-setting-up/setup-part-2.html) Part 2 to prepare this.
 
 `icj-project-template` projects support downloading ArchieML-formatted Google Docs and correctly-formatted Google Sheets directly from Google Drive for use within your project. All files you want to use in your projects should be listed in `project.config.json` under the `files` key. You are not limited to one of each.
 
@@ -209,6 +204,7 @@ To use Google Drive to store and "fetch" data, you have to configure a service a
       type: 'sheet',
       name: 'data',
     }
+  ]
 }
 ```
 
@@ -216,7 +212,7 @@ Each object representing a Google Drive file needs three things:
 
 - The `fileId` key represents the ID of a Google Doc or Google Sheet. This is most easily found in the URL of a document when you have it open in your browser.
 - The `type` key is used to denote whether this is a Google Doc (`doc`) or a Google Sheet (`sheet`). This controls how it gets processed.
-- The `name` key controls what filename it will receive as it is downloaded into the `data/` directory. So if the `name` is set as `hello`, it'll be saved to `src/data/hello.json`.
+- The `name` key controls what filename it will receive as it is downloaded into the `_data/` directory. So if the `name` is set as `hello`, it'll be saved to `src/_data/hello.json`.
 
 ### Gulp fetch downloads the data
 
@@ -228,7 +224,7 @@ For more information about how the Google Sheets processor works, check out the 
 
 Google Sheets used may potentially require some additional configuration. Each sheet (or tab) in a Google Sheet is converted separately by the kit, and keyed-off in the output object by the _name of the sheet_.
 
-By default it treats every sheet in a Google Sheet as being formatted as a `table`. In other words, every _row_ is considered an item, and the _header row_ determines the key of each value in a _column_.
+By default, it treats every sheet in a Google Sheet as being formatted as a `table`. In other words, every _row_ is considered an item, and the _header row_ determines the key of each value in a _column_.
 
 The Google Sheets processor also supports a `key-value` format as popularized by [`copytext`](https://github.com/nprapps/copytext) ([and its Node.js counterpart](https://github.com/rdmurphy/node-copytext)). This treats everything in the _first column_ as the key, and everything in the _second column_ as the value matched to its key. Every other column is _ignored_.
 
@@ -260,7 +256,7 @@ See the `[example_multigraph]`, `[+example_prose]` and `[+example_image]` arrays
 
 To use the "example_prose" array, the code would be `{{ prose(library.example_prose) }}`.
 
-It processes paragraphs, subheads, lists, images (though the image macro might need some work). You can add other elements in `src/njk/_macros/processors.njk`.
+It processes paragraphs, subheads, lists, images (though the image macro might need some work). You can add other elements in `src/_macros/processors.njk`.
 
 ## Technical notes
 
@@ -270,6 +266,16 @@ Gulp is the task runner and is configured in `gulpfile.js`. Individual tasks liv
 - `gulp dev` runs the default tasks above plus `serve` for the BrowserSync server.
 - To run any specific gulp task use `gulp <name of task>`, e.g. `gulp clean`.
 
+Google authentication is handled via the Google Cloud Platform command line interface tool, [`gcloud`](https://cloud.google.com/sdk/gcloud).
+
+### Prettier
+
+If there are errors with pull requests (or perhaps elsewhere) that suggest "Forgot to run Prettier?", then run it:
+
+```bash
+npm run lint
+```
+
 ### Tasks
 
 - `bake.js`: Generates detail pages from a layout and data as noted above.
@@ -277,6 +283,7 @@ Gulp is the task runner and is configured in `gulpfile.js`. Individual tasks liv
 - `clear.js`: Clears out the gulp cache. Useful to reprocess images of the same name stuck in cache. Run `gulp clear` then re-run `gulp`.
 - `copy.js`: Used to copy production-necessary JavaScript files from `node_modules` into `docs/js`.
 - `fetch.js`: Downloads Google Drive files as data as configured in `project.config.json`.
+- `format.js`: Formats various `json`, `html`, and `js` files within the `src` and `data` folders.
 - `images.js`: Optimize images using [`gulp-imagemin`](https://www.npmjs.com/package/gulp-imagemin) and [`imagemin-mozjpeg`](https://www.npmjs.com/package/imagemin-mozjpeg) packages.
 - `lint.js`: Checks syntax of your (optionally ES6) javascript in `/src/js/` using [`gulp-eslint`](https://www.npmjs.com/package/gulp-eslint) -- it's a good idea to have an eslint package installed in your text editor of choice, as well.
 - `nunjucks.js`: Builds out html pages using [`gulp-nunjucks-render`](https://github.com/carlosl/gulp-nunjucks-render) (see notes below).
@@ -284,4 +291,4 @@ Gulp is the task runner and is configured in `gulpfile.js`. Individual tasks liv
 - `serve.js`: Spins up a [BrowserSync](https://browsersync.io/docs/gulp) server at `localhost:3000`. Bundled with watch tasks for css/js/template changes.
 - `styles.js`: Processes Sass files from `/src/scss/` into minified css using [`gulp-sass`](https://www.npmjs.com/package/gulp-sass), [`gulp-sourcemaps`](https://www.npmjs.com/package/gulp-sourcemaps), [`gulp-autoprefixer`](https://www.npmjs.com/package/gulp-autoprefixer) and [`gulp-cssnano`](https://www.npmjs.com/package/gulp-cssnano).
 
-Many thanks to [Elbert Wang](https://github.com/elbertwang3) for developing the `bake` and `fetch` tasks.
+Many thanks to [Elbert Wang](https://github.com/elbertwang3) for developing the `bake` and `fetch` tasks, and to [Michael Plunkett](https://github.com/michplunkett) for other awesome updates.

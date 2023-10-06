@@ -1,5 +1,10 @@
 {% extends '_templates/base.njk' %}
 
+{% block page_title %}Capt. McGillicutty's Ship's Log{% endblock %}
+
+{% block page_description %}Where Capt. Crit McGillicuty rambles about kraken and nothing.{% endblock %}
+
+
 {% block content %}
 <div class="container">
 <div class="row justify-content-md-center">
@@ -12,7 +17,8 @@
   <div class="col-md-8">
     {% for entry in blog.blogs %}
     <h3><a href="blog/{{entry.slug}}.html">{{ entry.headline }}</a></h3>
-    <h6></h6>
+    <h6>{{entry.date}}</h6>
+    <hr>
     {% endfor %}
   </div>
 </div>
